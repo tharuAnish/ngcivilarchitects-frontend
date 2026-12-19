@@ -5,9 +5,10 @@ import s from "./homeProjects.module.css"
 import { BsArrowRightCircle } from "react-icons/bs"
 import { MdDateRange } from "react-icons/md"
 import { FaTags } from "react-icons/fa"
+import { apiUrl, mediaUrl } from "../../../config/api"
 
 export default function HomeProjects() {
-  const url = "https://namoanish.pythonanywhere.com/api/project/"
+  const url = apiUrl("/api/project/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const projects = apiResponse?.project || []
 
@@ -45,7 +46,7 @@ export default function HomeProjects() {
                 <div className={s.projectImg}>
                   <img
                     className={s.img}
-                    src={`https://namoanish.pythonanywhere.com${project.p_pic}`}
+                    src={mediaUrl(project.p_pic)}
                     alt="project img"
                     loading="lazy"
                   />

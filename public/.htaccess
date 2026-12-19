@@ -1,0 +1,24 @@
+RewriteEngine On
+RewriteBase /
+
+# SPA fallback: let React Router handle unknown paths
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+<Files xmlrpc.php>
+Order deny,allow
+Deny from all
+</Files>
+
+# Hashed build assets never change; cache them hard. index.html stays fresh.
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

@@ -3,6 +3,7 @@ import axios from "axios"
 import s from "./contactForm.module.css"
 import ngLogo from "/ngLogoNoBg.png"
 import { FaFacebook, FaTiktok, FaLinkedin } from "react-icons/fa"
+import { apiUrl } from "../../../config/api"
 
 export default function ContactForm() {
   const initialFormData = {
@@ -23,7 +24,7 @@ export default function ContactForm() {
 
     try {
       const response = await axios.post(
-        "https://namoanish.pythonanywhere.com/api/contact/",
+        apiUrl("/api/contact/"),
         formData
       )
       console.log(response.data) // Response from the Django API

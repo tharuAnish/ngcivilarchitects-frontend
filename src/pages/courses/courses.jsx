@@ -7,9 +7,10 @@ import headerImage from "/course.webp"
 import { useFetch } from "../../hooks/useFetch"
 import Loading from "../../components/loading/loading"
 import { BsArrowRightCircle } from "react-icons/bs"
+import { apiUrl, mediaUrl } from "../../config/api"
 
 export default function Courses() {
-  const url = "https://namoanish.pythonanywhere.com/api/course/"
+  const url = apiUrl("/api/course/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const courses = apiResponse?.courses || []
 
@@ -50,7 +51,7 @@ export default function Courses() {
             <div className={s.course} key={course.id}>
               <img
                 className={s.img}
-                src={`https://namoanish.pythonanywhere.com${course.c_pic}`}
+                src={mediaUrl(course.c_pic)}
                 alt="course img"
                 loading="lazy"
               />

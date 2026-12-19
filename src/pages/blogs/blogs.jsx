@@ -11,9 +11,10 @@ import { MdDateRange } from "react-icons/md"
 import { FaTags } from "react-icons/fa"
 import ChatSupport from "../../components/chatSupport/chatSupport"
 import Loading from "../../components/loading/loading"
+import { apiUrl, mediaUrl } from "../../config/api"
 
 export default function Blogs() {
-  const url = "https://namoanish.pythonanywhere.com/api/blog/"
+  const url = apiUrl("/api/blog/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const blogs = apiResponse?.blog || []
 
@@ -57,7 +58,7 @@ export default function Blogs() {
             <div className={s.blog} key={blog.id}>
               <img
                 className={s.img}
-                src={`https://namoanish.pythonanywhere.com${blog.b_pic}`}
+                src={mediaUrl(blog.b_pic)}
                 alt="blog img"
                 loading="lazy"
               />

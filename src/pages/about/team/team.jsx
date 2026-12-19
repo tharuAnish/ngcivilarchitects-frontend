@@ -4,9 +4,10 @@ import { Link } from "react-router-dom"
 import { MdOutlineEmail } from "react-icons/md"
 import { FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from "react-icons/fa"
 import Loading from "../../../components/loading/loading"
+import { apiUrl, mediaUrl } from "../../../config/api"
 
 export default function Team() {
-  const url = "https://namoanish.pythonanywhere.com/api/team/"
+  const url = apiUrl("/api/team/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const teams = apiResponse?.team || []
 
@@ -32,7 +33,7 @@ export default function Team() {
                   <div className={s.teamLeft}>
                     <img
                       className={s.staffImg}
-                      src={`https://namoanish.pythonanywhere.com${team.staff_pic}`}
+                      src={mediaUrl(team.staff_pic)}
                       alt="staff img"
                       loading="lazy"
                     />

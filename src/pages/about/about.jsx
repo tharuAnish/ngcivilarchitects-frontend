@@ -10,9 +10,10 @@ import { useFetch } from "../../hooks/useFetch"
 import { Link } from "react-router-dom"
 import { MdOutlineEmail } from "react-icons/md"
 import { FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from "react-icons/fa"
+import { apiUrl, mediaUrl } from "../../config/api"
 
 export default function About() {
-  const url = "https://namoanish.pythonanywhere.com/api/team/"
+  const url = apiUrl("/api/team/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const teams = apiResponse?.team || []
   return (
@@ -136,7 +137,7 @@ export default function About() {
                     <div className={s.mdBorder}>
                       <img
                         className={s.mdImg}
-                        src={`https://namoanish.pythonanywhere.com${team.staff_pic}`}
+                        src={mediaUrl(team.staff_pic)}
                         alt="staff img"
                         loading="lazy"
                       />

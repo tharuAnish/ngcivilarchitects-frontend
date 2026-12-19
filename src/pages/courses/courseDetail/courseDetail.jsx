@@ -4,11 +4,12 @@ import s from "./courseDetail.module.css"
 import { useFetch } from "../../../hooks/useFetch"
 import Loading from "../../../components/loading/loading"
 import Footer from "../../../components/footer/footer"
+import { apiUrl, mediaUrl } from "../../../config/api"
 
 export default function CourseDetail() {
   const { courseId } = useParams()
 
-  const url = `https://namoanish.pythonanywhere.com/api/course/${courseId}/`
+  const url = apiUrl(`/api/course/${courseId}/`)
   const { data: apiResponse, isPending, error } = useFetch(url)
   const course = apiResponse?.course || []
   return (
@@ -31,7 +32,7 @@ export default function CourseDetail() {
               <div className={s.topRight}>
                 <img
                   className={s.img}
-                  src={`https://namoanish.pythonanywhere.com${course.c_pic}`}
+                  src={mediaUrl(course.c_pic)}
                   alt="course img"
                   loading="lazy"
                 />
