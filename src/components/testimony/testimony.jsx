@@ -5,9 +5,10 @@ import { Carousel } from "react-responsive-carousel"
 import "react-responsive-carousel/lib/styles/carousel.min.css"
 import { RiDoubleQuotesL } from "react-icons/ri"
 import Loading from "../loading/loading"
+import { apiUrl, mediaUrl } from "../../config/api"
 
 export default function Testimony() {
-  const url = "https://namoanish.pythonanywhere.com/api/testimonials/"
+  const url = apiUrl("/api/testimonials/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const testimonials = apiResponse?.testimonials || []
 
@@ -60,7 +61,7 @@ export default function Testimony() {
                 <div className={s.imgDiv}>
                   <img
                     className={s.clientImg}
-                    src={`https://namoanish.pythonanywhere.com${testimonial.client_pic}`}
+                    src={mediaUrl(testimonial.client_pic)}
                     alt="client img"
                     loading="lazy"
                   />

@@ -9,9 +9,10 @@ import headerImage from "/carousel3.webp"
 import { MdDateRange } from "react-icons/md"
 import { FaTags } from "react-icons/fa"
 import ChatSupport from "../../components/chatSupport/chatSupport"
+import { apiUrl, mediaUrl } from "../../config/api"
 
 export default function Projects() {
-  const url = "https://namoanish.pythonanywhere.com/api/project/"
+  const url = apiUrl("/api/project/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const projects = apiResponse?.project || []
 
@@ -62,7 +63,7 @@ export default function Projects() {
                   <div className={s.projectImg}>
                     <img
                       className={s.img}
-                      src={`https://namoanish.pythonanywhere.com${project.p_pic}`}
+                      src={mediaUrl(project.p_pic)}
                       alt="project img"
                       loading="lazy"
                     />

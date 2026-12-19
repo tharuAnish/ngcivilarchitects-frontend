@@ -8,9 +8,10 @@ import Footer from "../../components/footer/footer"
 import Tagline from "../../components/tagline/tagline"
 import Loading from "../../components/loading/loading"
 import ChatSupport from "../../components/chatSupport/chatSupport"
+import { apiUrl, mediaUrl } from "../../config/api"
 
 export default function Services() {
-  const url = "https://namoanish.pythonanywhere.com/api/services/"
+  const url = apiUrl("/api/services/")
   const { data: apiResponse, isPending, error } = useFetch(url)
   const services = apiResponse?.services || []
   return (
@@ -46,7 +47,7 @@ export default function Services() {
                   <img
                     loading="lazy"
                     className={s.serviceImg}
-                    src={`https://namoanish.pythonanywhere.com${service.s_pic}`}
+                    src={mediaUrl(service.s_pic)}
                     alt="service img"
                   />
                   <h2 className={s.serviceTitle}>{service.s_name}</h2>
